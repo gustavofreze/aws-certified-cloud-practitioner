@@ -19,15 +19,15 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "astro": "7.4.7"
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "2.6.4",
-    "@tailwindcss/vite": "4.3.3",
-    "pagefind": "1.5.2",
-    "tailwindcss": "4.3.3",
+    "@biomejs/biome": "2.6.9",
+    "@tailwindcss/vite": "4.3.5",
+    "pagefind": "1.6.0",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   }
 }
