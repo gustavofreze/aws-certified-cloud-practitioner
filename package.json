@@ -19,11 +19,11 @@
     "typecheck": "astro check"
   },
   "dependencies": {
-    "astro": "7.4.13"
+    "astro": "7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.12",
     "@tailwindcss/vite": "4.3.5",
     "pagefind": "1.6.0",
     "tailwindcss": "4.3.5",
