@@ -6,6 +6,15 @@ import { SITE } from './src/content/site'
 const PRELOAD_HELPER = '\0vite/preload-helper.js'
 
 /**
+ * What the helper exports: the import itself, and the variant Vite calls when the import is followed by a
+ * callback, which hands back a function to run once the module is there.
+ */
+const IMPORT_ONLY_HELPER = `
+export const __vitePreload = (load) => load()
+export const __vitePreloadThunk = (load) => load().then((thunk) => thunk?.())
+`
+
+/**
  * The bundler plugin that replaces the preload helper with one that only imports.
  *
  * The stock helper preloads the stylesheets and shared files of what is imported, and ships with the
@@ -18,8 +27,7 @@ function importWithoutPreload() {
     name: 'saa:import-without-preload',
     enforce: 'pre' as const,
     resolveId: (id: string): string | null => (id === PRELOAD_HELPER ? id : null),
-    load: (id: string): string | null =>
-      id === PRELOAD_HELPER ? 'export const __vitePreload = (load) => load()' : null,
+    load: (id: string): string | null => (id === PRELOAD_HELPER ? IMPORT_ONLY_HELPER : null),
   }
 }
 
